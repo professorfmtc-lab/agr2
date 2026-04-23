@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Resiliência Agrícola em Portugal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .question-block {
+            background: #fdfdfd;
+            border-left: 4px solid #2e7d32;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .question-block p {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-top: 0;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .options label {
+            cursor: pointer;
+            padding: 10px;
+            background: #f0f4f2;
+            border-radius: 6px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .options label:hover {
+            background: #e1e8e4;
+        }
+        input[type="radio"] {
+            accent-color: #2e7d32;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .btn-container {
+            text-align: right;
+            margin-top: 20px;
+        }
+        button {
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-avancar { background-color: #1565c0; }
+        .btn-avancar:hover { background-color: #0d47a1; }
+        .btn-validar { background-color: #2e7d32; }
+        .btn-validar:hover { background-color: #1b5e20; }
+        
+        .feedback {
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .correct { color: #1b5e20; background-color: #e8f5e9; }
+        .incorrect { color: #b71c1c; background-color: #ffebee; }
+        
+        .final-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .pontuacao-destaque {
+            font-size: 3em;
+            color: #2e7d32;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="slide active" id="slide-1">
+        <div id="imagem-1">
+            <img src="Diapositivo1.JPG" alt="Diapositivo 1">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(1)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-1" style="display: none;">
+            <div class="question-block">
+                <p>1. Qual é o tema central da apresentação?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1_1" value="errado"> O uso exclusivo de tecnologia na agricultura.</label>
+                    <label><input type="radio" name="q1_1" value="certo"> Os Três Pilares da Resiliência Agrícola em Portugal.</label>
+                    <label><input type="radio" name="q1_1" value="errado"> Apenas a agricultura tradicional.</label>
+                    <label><input type="radio" name="q1_1" value="errado"> A importação de produtos agrícolas.</label>
+                </div>
+                <div id="feed-q1_1" class="feedback"></div>
+            </div>
+
+            <div class="question-block">
+                <p>2. A síntese estratégica proposta envolve a união de quais elementos?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1_2" value="certo"> Tradição, ecologia e inovação tecnológica.</label>
+                    <label><input type="radio" name="q1_2" value="errado"> Lucro, exploração intensiva e abandono rural.</label>
+                    <label><input type="radio" name="q1_2" value="errado"> Indústria pesada e serviços financeiros.</label>
+                    <label><input type="radio" name="q1_2" value="errado"> Apenas inovação tecnológica sem intervenção humana.</label>
+                </div>
+                <div id="feed-q1_2" class="feedback"></div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-validar" onclick="validarEAvancar(1)">Verificar e Avançar ✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-2">
+        <div id="imagem-2">
+            <img src="Diapositivo2.JPG" alt="Diapositivo 2">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(2)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-2" style="display: none;">
+            <div class="question-block">
+                <p>1. Como é descrita a dicotomia "Tradicional vs. Moderna" neste modelo?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2_1" value="errado"> A única solução viável a longo prazo.</label>
+                    <label><input type="radio" name="q2_1" value="errado"> Um modelo ideal e equilibrado.</label>
+                    <label><input type="radio" name="q2_1" value="certo"> Um paradigma obsoleto que exige integração.</label>
+                    <label><input type="radio" name="q2_1" value="errado"> Uma visão de futuro garantida.</label>
+                </div>
+                <div id="feed-q2_1" class="feedback"></div>
+            </div>
+
+            <div class="question-block">
+                <p>2. Qual é uma das características da chamada "Visão Antiga - Moderna"?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2_2" value="errado"> Foco exclusivo no autoconsumo e subsistência.</label>
+                    <label><input type="radio" name="q2_2" value="errado"> Técnicas rudimentares e amigas do ambiente.</label>
+                    <label><input type="radio" name="q2_2" value="errado"> Baixo rendimento económico e ausência de químicos.</label>
+                    <label><input type="radio" name="q2_2" value="certo"> Forte dependência de produtos químicos artificiais e desgaste ambiental.</label>
+                </div>
+                <div id="feed-q2_2" class="feedback"></div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-validar" onclick="validarEAvancar(2)">Verificar e Avançar ✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-3">
+        <div id="imagem-3">
+            <img src="Diapositivo3.JPG" alt="Diapositivo 3">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(3)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-3" style="display: none;">
+            <div class="question-block">
+                <p>1. Quais são os três pilares que compõem o Sistema Alimentar Resiliente?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3_1" value="errado"> Pecuária intensiva, Pesca e Silvicultura.</label>
+                    <label><input type="radio" name="q3_1" value="certo"> Agricultura Familiar, Agricultura Biológica e Hidroponia.</label>
+                    <label><input type="radio" name="q3_1" value="errado"> Monocultura, Indústria e Comércio Internacional.</label>
+                    <label><input type="radio" name="q3_1" value="errado"> Importação, Exportação e Subsídios estatais.</label>
+                </div>
+                <div id="feed-q3_1" class="feedback"></div>
+            </div>
+
+            <div class="question-block">
+                <p>2. O que representa o pilar da Agricultura Familiar (Espinha Dorsal Social)?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3_2" value="errado"> A eficiência máxima de recursos hídricos.</label>
+                    <label><input type="radio" name="q3_2" value="errado"> A regeneração do solo em simbiose com a natureza.</label>
+                    <label><input type="radio" name="q3_2" value="certo"> O capital humano e a preservação do tecido rural.</label>
+                    <label><input type="radio" name="q3_2" value="errado"> A fronteira da inovação tecnológica em estufas.</label>
+                </div>
+                <div id="feed-q3_2" class="feedback"></div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-validar" onclick="validarEAvancar(3)">Verificar e Avançar ✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-4">
+        <div id="imagem-4">
+            <img src="Diapositivo4.JPG" alt="Diapositivo 4">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(4)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-4" style="display: none;">
+            <div class="question-block">
+                <p>1. Que percentagem das explorações agrícolas em Portugal são de base familiar?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4_1" value="errado"> 54%</label>
+                    <label><input type="radio" name="q4_1" value="errado"> 80%</label>
+                    <label><input type="radio" name="q4_1" value="certo"> 94%</label>
+                    <label><input type="radio" name="q4_1" value="errado"> 10%</label>
+                </div>
+                <div id="feed-q4_1" class="feedback"></div>
+            </div>
+
+            <div class="question-block">
+                <p>2. Além de ser um modelo de produção, qual é a principal garantia da agricultura familiar para o território?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4_2" value="certo"> A ocupação do território e o combate à desertificação em Portugal.</label>
+                    <label><input type="radio" name="q4_2" value="errado"> O fomento da industrialização das zonas rurais.</label>
+                    <label><input type="radio" name="q4_2" value="errado"> A promoção do êxodo rural para as grandes cidades.</label>
+                    <label><input type="radio" name="q4_2" value="errado"> O aumento das áreas de monocultura intensiva.</label>
+                </div>
+                <div id="feed-q4_2" class="feedback"></div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-validar" onclick="validarEAvancar(4)">Verificar e Avançar ✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-5">
+        <div id="imagem-5">
+            <img src="Diapositivo5.JPG" alt="Diapositivo 5">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(5)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-5" style="display: none;">
+            <div class="question-block">
+                <p>1. Qual é o requisito exigido pelo Decreto-Lei n.º 64/2018 para reconhecimento do Estatuto da Agricultura Familiar?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5_1" value="errado"> Ter mais de 100 hectares de área cultivada.</label>
+                    <label><input type="radio" name="q5_1" value="certo"> Mais de 50% de mão de obra familiar na exploração.</label>
+                    <label><input type="radio" name="q5_1" value="errado"> Exportar toda a produção para o estrangeiro.</label>
+                    <label><input type="radio" name="q5_1" value="errado"> O uso exclusivo de sementes geneticamente modificadas.</label>
+                </div>
+                <div id="feed-q5_1" class="feedback"></div>
+            </div>
+
+            <div class="question-block">
+                <p>2. Que tipo de "Acesso Prioritário" é garantido por este Estatuto?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5_2" value="errado"> Importação de maquinaria pesada sem taxas.</label>
+                    <label><input type="radio" name="q5_2" value="errado"> Isenção total de impostos para grandes empresas.</label>
+                    <label><input type="radio" name="q5_2" value="errado"> Fundos comunitários para expansão de centros comerciais.</label>
+                    <label><input type="radio" name="q5_2" value="certo"> Concursos públicos de proximidade (ex: fornecimento a escolas e hospitais).</label>
+                </div>
+                <div id="feed-q5_2" class="feedback"></div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-validar" onclick="validarEAvancar(5)">Verificar e Avançar ✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-6">
+        <div id="imagem-6">
+            <img src="Diapositivo6.JPG" alt="Diapositivo 6">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(6)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-6" style="display: none;">
+            <div class="question-block">
+                <p>1. Na perspetiva da agricultura biológica, como deve ser encarado o solo?</p>
+                <div class="options">
+                    <label><input type="radio" name="q6_1" value="errado"> Como um suporte puramente inerte e mecânico.</label>
+                    <label><input type="radio" name="q6_1" value="certo"> Não como mero suporte inerte, mas como um ecossistema vivo.</label>
+                    <label><input type="radio" name="q6_1" value="errado"> Como um recurso inesgotável independentemente do uso.</label>
+                    <label><input type="radio" name="q6_1" value="errado"> Como um elemento secundário no processo agrícola.</label>
+                </div>
+                <div id="feed-q6_1" class="feedback"></div>
+            </div>
+
+            <div class="question-block">
+                <p>2. Embora a curto prazo possa parecer menos rápida, o que garante a agricultura biológica a longo prazo?</p>
+                <div class="options">
+                    <label><input type="radio" name="q6_2" value="errado"> Rápido esgotamento dos nutrientes para as colheitas subsequentes.</label>
+                    <label><input type="radio" name="q6_2" value="errado"> Maior dependência de fertilizantes químicos importados.</label>
+                    <label><input type="radio" name="q6_2" value="certo"> Solos mais férteis, maior valor comercial e resiliência climática.</label>
+                    <label><input type="radio" name="q6_2" value="errado"> A desertificação do solo devido à falta de aditivos de síntese.</label>
+                </div>
+                <div id="feed-q6_2" class="feedback"></div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-validar" onclick="validarEAvancar(6)">Verificar e Avançar ✔️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-7">
+        <div id="imagem-7">
+            <img src="Diapositivo7.JPG" alt="Diapositivo 7">
+            <div class="btn-container">
+                <button class="btn-avancar" onclick="mostrarPerguntas(7)">Ver Perguntas deste Slide 👉</button>
+            </div>
+        </div>
+        
+        <div id="perguntas-7" style="display: none;">
+            <div class="question-block">
+                <p>1. De acordo com os dados de 2023, que percentagem da Superfície Agrícola Utilizada
